@@ -1,0 +1,60 @@
+-- MM2 BUT YOU HAVE AIMBOT
+-- Sheriff Only | Auto Equip Gun | Mobile + PC | UI Toggle
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Camera = workspace.CurrentCamera
+
+local LocalPlayer = Players.LocalPlayer
+
+-- SETTINGS
+local GUN_NAME = "Gun" -- silah adı
+local AIM_PART = "Head"
+local MAX_DISTANCE = 700
+local SMOOTHNESS = 0.18
+
+local AIMBOT = false
+local SHOOTING = false
+
+-- UI
+local gui = Instance.new("ScreenGui")
+gui.Name = "SheriffAimbotUI"
+gui.ResetOnSpawn = false
+gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 150, 0, 50)
+button.Position = UDim2.new(0, 20, 0.6, 0)
+button.Text = "AIMBOT: OFF"
+button.Font = Enum.Font.GothamBold
+button.TextSize = 16
+button.TextColor3 = Color3.new(1,1,1)
+button.BackgroundColor3 = Color3.fromRGB(40,40,40)
+button.Parent = gui
+button.Active = true
+button.Draggable = true
+
+button.MouseButton1Click:Connect(function()
+	AIMBOT = not AIMBOT
+	button.Text = AIMBOT and "AIMBOT: ON" or "AIMBOT: OFF"
+	button.BackgroundColor3 = AIMBOT and Color3.fromRGB(0,170,0) or Color3.fromRGB(40,40,40)
+end)
+
+-- CHECK GUN
+local function getGun()
+	local char = LocalPlayer.Character
+	if not char then return nil end
+
+	-- əlindədirsə
+	for _, tool in pairs(char:GetChildren()) do
+		if tool:IsA("Tool") and tool.Name == GUN_NAME then
+			return tool
+		end
+	end
+
+	-- backpackdədirsə
+	local bp = LocalPlayer:FindFirstChild("Backpack")
+	if bp then
+		for _, tool in pairs(bp:GetChildren()) do
+			if tool:IsA("Tool") and too
